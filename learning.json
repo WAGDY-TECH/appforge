@@ -1,0 +1,143 @@
+{
+  "specVersion": 1,
+  "app": {
+    "name": "دروسي",
+    "packageId": "com.appforge.generated.learning",
+    "versionName": "1.0",
+    "versionCode": 1,
+    "locale": "ar",
+    "direction": "rtl",
+    "theme": {
+      "primaryColor": "#7C3AED",
+      "secondaryColor": "#0F766E",
+      "darkMode": "system"
+    }
+  },
+  "permissions": [],
+  "data": {
+    "entities": [
+      {
+        "id": "lesson",
+        "name": "Lesson",
+        "fields": [
+          {
+            "id": "id",
+            "name": "id",
+            "type": "integer",
+            "primaryKey": true,
+            "required": true,
+            "searchable": false
+          },
+          {
+            "id": "title",
+            "name": "title",
+            "type": "string",
+            "primaryKey": false,
+            "required": true,
+            "searchable": true
+          },
+          {
+            "id": "content",
+            "name": "content",
+            "type": "string",
+            "primaryKey": false,
+            "required": false,
+            "searchable": true
+          },
+          {
+            "id": "done",
+            "name": "done",
+            "type": "boolean",
+            "primaryKey": false,
+            "required": true,
+            "searchable": false
+          }
+        ]
+      }
+    ]
+  },
+  "screens": [
+    {
+      "id": "lessonsList",
+      "title": "الدروس",
+      "type": "list",
+      "entity": "lesson",
+      "components": [
+        {
+          "id": "search",
+          "type": "searchField",
+          "label": "ابحث في الدروس"
+        },
+        {
+          "id": "lessons",
+          "type": "list",
+          "label": "قائمة الدروس",
+          "action": {
+            "type": "navigate",
+            "target": "lessonEditor"
+          }
+        },
+        {
+          "id": "add",
+          "type": "fab",
+          "label": "درس جديد",
+          "action": {
+            "type": "create",
+            "target": "lessonEditor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lessonEditor",
+      "title": "تحرير الدرس",
+      "type": "form",
+      "entity": "lesson",
+      "components": [
+        {
+          "id": "titleField",
+          "type": "textField",
+          "label": "عنوان الدرس",
+          "field": "title"
+        },
+        {
+          "id": "contentField",
+          "type": "textField",
+          "label": "محتوى الدرس",
+          "field": "content"
+        },
+        {
+          "id": "save",
+          "type": "button",
+          "label": "حفظ",
+          "action": {
+            "type": "save"
+          }
+        },
+        {
+          "id": "delete",
+          "type": "button",
+          "label": "حذف",
+          "action": {
+            "type": "delete"
+          }
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "startScreen": "lessonsList",
+    "routes": [
+      {
+        "from": "lessonsList",
+        "to": "lessonEditor",
+        "trigger": "openLesson"
+      },
+      {
+        "from": "lessonEditor",
+        "to": "lessonsList",
+        "trigger": "saved"
+      }
+    ]
+  }
+}

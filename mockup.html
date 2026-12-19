@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppForge — نموذج التصميم</title><style>
+:root{--bg:#FFFBF5;--surface:#fff;--text:#1C1917;--muted:#57534E;--primary:#9A3412;--onp:#fff;--sec:#0F766E;--line:#E7E0D6}
+body.dark{--bg:#121110;--surface:#1C1917;--text:#F5F0E8;--muted:#D6D3CD;--primary:#FDBA74;--onp:#431407;--sec:#5EEAD4;--line:#44403C}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:var(--bg);color:var(--text);padding:16px;max-width:480px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center}h1{font-size:22px}button{min-height:48px;border:0;border-radius:999px;padding:0 20px;background:var(--primary);color:var(--onp);font-size:16px;cursor:pointer}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.muted{color:var(--muted);font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--surface);color:var(--text)}
+input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--text);font-size:16px}
+nav{position:sticky;bottom:0;display:flex;gap:8px;background:var(--bg);padding:8px 0}nav button{flex:1}.screen{display:none}.screen.on{display:block}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:65%;background:var(--sec)}
+.qr{width:160px;height:160px;margin:16px auto;background:repeating-conic-gradient(var(--text) 0 25%,var(--surface) 0 50%) 0 0/32px 32px;border:8px solid var(--surface);outline:1px solid var(--line)}
+</style></head><body>
+<header><h1>AppForge 🔥</h1><button class="ghost" onclick="document.body.classList.toggle('dark')">الوضع الداكن</button></header>
+
+<section class="screen on" id="home"><h2>مشاريعي</h2>
+<div class="card"><b>مفكرتي</b><p class="muted">آخر بناء: ناجح ✓ · قبل ساعتين</p><button onclick="show('preview')">فتح المعاينة</button></div>
+<div class="card"><b>حجوزات العيادة</b><p class="muted">مسودة · لم يُبنَ بعد</p><button class="ghost" onclick="show('chat')">متابعة الوصف</button></div>
+<button onclick="show('chat')">+ مشروع جديد</button></section>
+
+<section class="screen" id="chat"><h2>صِف فكرتك</h2>
+<div class="card">أريد تطبيق مفكرة بسيط بالعربية، أضيف ملاحظة وأبحث فيها.</div>
+<div class="row"><button class="chip">تطبيق متجر صغير</button><button class="chip">حجوزات مواعيد</button><button class="chip">تطبيق تعليمي</button></div>
+<p><input placeholder="اكتب وصف تطبيقك هنا…"></p><button onclick="show('preview')">توليد المعاينة</button></section>
+
+<section class="screen" id="preview"><h2>المعاينة — مفكرتي</h2>
+<div class="card"><b>ملاحظاتي</b><p class="muted">اجتماع الغد · قائمة التسوق · أفكار المشروع</p><button>+ ملاحظة جديدة</button></div>
+<div class="row"><button class="chip">RTL</button><button class="chip">داكن</button><button class="chip">تعديل</button></div>
+<p><button onclick="show('build')">ابنِ التطبيق</button></p></section>
+
+<section class="screen" id="build"><h2>جارٍ البناء…</h2><div class="card"><p>تجميع التطبيق وتوقيعه</p><div class="bar"><i></i></div><p class="muted">يمكنك مغادرة الشاشة، سنعلمك عند الانتهاء.</p></div>
+<button onclick="show('result')">محاكاة الاكتمال</button></section>
+
+<section class="screen" id="result"><h2>تطبيقك جاهز ✓</h2><div class="card" style="text-align:center"><b>مفكرتي</b><div class="qr" aria-label="رمز QR للتنزيل"></div><p class="muted">APK موقّع · امسح الرمز للتثبيت على هاتف آخر</p><button>تنزيل APK</button></div></section>
+
+<nav><button class="ghost" onclick="show('home')">مشاريعي</button><button class="ghost" onclick="show('chat')">جديد</button><button class="ghost" onclick="show('build')">بناءاتي</button></nav>
+<script>function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}</script>
+</body></html>

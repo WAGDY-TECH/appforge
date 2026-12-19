@@ -1,0 +1,145 @@
+{
+  "specVersion": 1,
+  "app": {
+    "name": "حجوزاتي",
+    "packageId": "com.appforge.generated.bookings",
+    "versionName": "1.0",
+    "versionCode": 1,
+    "locale": "ar",
+    "direction": "rtl",
+    "theme": {
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#0F766E",
+      "darkMode": "system"
+    }
+  },
+  "permissions": [
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "data": {
+    "entities": [
+      {
+        "id": "booking",
+        "name": "Booking",
+        "fields": [
+          {
+            "id": "id",
+            "name": "id",
+            "type": "integer",
+            "primaryKey": true,
+            "required": true,
+            "searchable": false
+          },
+          {
+            "id": "customer",
+            "name": "customer",
+            "type": "string",
+            "primaryKey": false,
+            "required": true,
+            "searchable": true
+          },
+          {
+            "id": "service",
+            "name": "service",
+            "type": "string",
+            "primaryKey": false,
+            "required": true,
+            "searchable": true
+          },
+          {
+            "id": "startsAt",
+            "name": "startsAt",
+            "type": "timestamp",
+            "primaryKey": false,
+            "required": true,
+            "searchable": false
+          }
+        ]
+      }
+    ]
+  },
+  "screens": [
+    {
+      "id": "bookingsList",
+      "title": "الحجوزات",
+      "type": "list",
+      "entity": "booking",
+      "components": [
+        {
+          "id": "search",
+          "type": "searchField",
+          "label": "ابحث باسم العميل"
+        },
+        {
+          "id": "bookings",
+          "type": "list",
+          "label": "قائمة الحجوزات",
+          "action": {
+            "type": "navigate",
+            "target": "bookingEditor"
+          }
+        },
+        {
+          "id": "add",
+          "type": "fab",
+          "label": "حجز جديد",
+          "action": {
+            "type": "create",
+            "target": "bookingEditor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bookingEditor",
+      "title": "تحرير الحجز",
+      "type": "form",
+      "entity": "booking",
+      "components": [
+        {
+          "id": "customerField",
+          "type": "textField",
+          "label": "اسم العميل",
+          "field": "customer"
+        },
+        {
+          "id": "serviceField",
+          "type": "textField",
+          "label": "الخدمة",
+          "field": "service"
+        },
+        {
+          "id": "save",
+          "type": "button",
+          "label": "حفظ الحجز",
+          "action": {
+            "type": "save"
+          }
+        },
+        {
+          "id": "delete",
+          "type": "button",
+          "label": "إلغاء الحجز",
+          "action": {
+            "type": "delete"
+          }
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "startScreen": "bookingsList",
+    "routes": [
+      {
+        "from": "bookingsList",
+        "to": "bookingEditor",
+        "trigger": "openBooking"
+      },
+      {
+        "from": "bookingEditor",
+        "to": "bookingsList",
+        "trigger": "saved"
+      }
+    ]
+  }
+}

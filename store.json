@@ -1,0 +1,149 @@
+{
+  "specVersion": 1,
+  "app": {
+    "name": "متجري",
+    "packageId": "com.appforge.generated.store",
+    "versionName": "1.0",
+    "versionCode": 1,
+    "locale": "ar",
+    "direction": "rtl",
+    "theme": {
+      "primaryColor": "#0F766E",
+      "secondaryColor": "#9A3412",
+      "darkMode": "system"
+    }
+  },
+  "permissions": [],
+  "data": {
+    "entities": [
+      {
+        "id": "product",
+        "name": "Product",
+        "fields": [
+          {
+            "id": "id",
+            "name": "id",
+            "type": "integer",
+            "primaryKey": true,
+            "required": true,
+            "searchable": false
+          },
+          {
+            "id": "title",
+            "name": "title",
+            "type": "string",
+            "primaryKey": false,
+            "required": true,
+            "searchable": true
+          },
+          {
+            "id": "price",
+            "name": "price",
+            "type": "integer",
+            "primaryKey": false,
+            "required": true,
+            "searchable": false
+          },
+          {
+            "id": "description",
+            "name": "description",
+            "type": "string",
+            "primaryKey": false,
+            "required": false,
+            "searchable": true
+          }
+        ]
+      }
+    ]
+  },
+  "screens": [
+    {
+      "id": "productsList",
+      "title": "المنتجات",
+      "type": "list",
+      "entity": "product",
+      "components": [
+        {
+          "id": "search",
+          "type": "searchField",
+          "label": "ابحث عن منتج"
+        },
+        {
+          "id": "products",
+          "type": "list",
+          "label": "قائمة المنتجات",
+          "action": {
+            "type": "navigate",
+            "target": "productEditor"
+          }
+        },
+        {
+          "id": "add",
+          "type": "fab",
+          "label": "منتج جديد",
+          "action": {
+            "type": "create",
+            "target": "productEditor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "productEditor",
+      "title": "تحرير المنتج",
+      "type": "form",
+      "entity": "product",
+      "components": [
+        {
+          "id": "titleField",
+          "type": "textField",
+          "label": "اسم المنتج",
+          "field": "title"
+        },
+        {
+          "id": "priceField",
+          "type": "textField",
+          "label": "السعر",
+          "field": "price"
+        },
+        {
+          "id": "descField",
+          "type": "textField",
+          "label": "الوصف",
+          "field": "description"
+        },
+        {
+          "id": "save",
+          "type": "button",
+          "label": "حفظ",
+          "action": {
+            "type": "save"
+          }
+        },
+        {
+          "id": "delete",
+          "type": "button",
+          "label": "حذف",
+          "action": {
+            "type": "delete"
+          }
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "startScreen": "productsList",
+    "routes": [
+      {
+        "from": "productsList",
+        "to": "productEditor",
+        "trigger": "openProduct"
+      },
+      {
+        "from": "productEditor",
+        "to": "productsList",
+        "trigger": "saved"
+      }
+    ]
+  }
+}
