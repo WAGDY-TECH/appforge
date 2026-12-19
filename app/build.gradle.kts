@@ -6,8 +6,6 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
-// Release signing comes only from the environment (CI secrets / local env).
-// No keystore path or password is ever written into this project.
 val keystorePath = System.getenv("APPFORGE_KEYSTORE_PATH")
 val keystorePassword = System.getenv("APPFORGE_KEYSTORE_PASSWORD")
 val keyAlias = System.getenv("APPFORGE_KEY_ALIAS")
@@ -15,7 +13,11 @@ val keyPassword = System.getenv("APPFORGE_KEY_PASSWORD")
 
 android {
     namespace = "com.appforge"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.appforge"
@@ -34,10 +36,6 @@ android {
                 this.keyAlias = keyAlias
                 this.keyPassword = keyPassword
             }
-        compileSdk {
-    version = release(37) {
-        minorApiLevel = 1
-    }
         }
     }
 
