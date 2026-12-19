@@ -34,6 +34,10 @@ android {
                 this.keyAlias = keyAlias
                 this.keyPassword = keyPassword
             }
+        compileSdk {
+    version = release(37) {
+        minorApiLevel = 1
+    }
         }
     }
 
