@@ -150,7 +150,11 @@ val keyPassword = System.getenv("APPFORGE_KEY_PASSWORD")
 
 android {{
     namespace = "{pkg}"
-    compileSdk = {v['compileSdk']}
+    compileSdk {{
+        version = release({v['compileSdk']}) {{
+            minorApiLevel = 1
+        }}
+    }}
 
     defaultConfig {{
         applicationId = "{pkg}"

@@ -468,9 +468,13 @@ private fun VersionsTab(versions: List<SpecVersion>, busy: Boolean, vm: Workspac
     }
 }
 
+/** Pure QR encoding (ZXing); unit-testable without a device. */
+fun qrMatrix(content: String, size: Int = 512) =
+    QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, size, size)
+
 /** Real QR bitmap from server-provided content (ZXing). */
 fun qrBitmap(content: String, size: Int = 512): Bitmap? = try {
-    val matrix = QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, size, size)
+    val matrix = qrMatrix(content, size)
     val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     for (x in 0 until size) for (y in 0 until size) {
         bitmap.setPixel(x, y,

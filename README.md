@@ -26,7 +26,9 @@ export APPFORGE_KEY_ALIAS=...
 export APPFORGE_KEY_PASSWORD=...
 
 ./gradlew assembleRelease   # APK موقّع في app/build/outputs/apk/release/
-./gradlew test              # اختبارات الوحدة
+./gradlew test              # اختبارات الوحدة (35 اختبارًا)
+./gradlew assembleDebugAndroidTest  # تجميع اختبارات واجهة Compose (3)
+python3 -m unittest discover -s spec-engine/tests  # محرك المواصفة (27)
 ./gradlew lint              # فحص Lint
 ```
 دون متغيرات التوقيع يبني `assembleDebug` عاديًا، و`assembleRelease` ينتج APK
@@ -49,7 +51,7 @@ export APPFORGE_KEY_PASSWORD=...
   المرحلة (تبسيط موثق في `docs/05-code.md`).
 - `spec-engine/` — مخطط AppSpec ومحرك CI (Python) + وحدة Kotlin/JVM للتحقق
   داخل التطبيق بنفس القواعد.
-- `docs/` — وثائق المراحل 1–5 والقرارات والقيود.
+- `docs/` — وثائق المراحل 1–7 والقرارات والقيود.
 - `generated/` — مخرجات توليد/بناء تجريبية (ليست مصدرًا).
 
 ## حدود صريحة (v1)

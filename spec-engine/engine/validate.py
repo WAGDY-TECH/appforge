@@ -95,6 +95,8 @@ def semantic_errors(spec):
             errors.append(f"الشاشة {screen['id']} تشير إلى كيان غير موجود: {entity_id}")
         for comp in screen["components"]:
             component_ids.append(comp["id"])
+            if not comp["label"].strip() or len(comp["label"]) > 80:
+                errors.append(f"نص مكوّن غير صالح: {comp['id']}")
             field = comp.get("field")
             if field is not None:
                 if entity_id is None:

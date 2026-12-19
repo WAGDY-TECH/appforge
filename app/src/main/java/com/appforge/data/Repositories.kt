@@ -168,15 +168,7 @@ class ProjectRepositoryImpl @Inject constructor(
             "أو ابدأ من قالب جاهز يعمل دون إنترنت."
     )
 
-    private fun mapError(e: Exception): BackendResult.Err = when (e) {
-        is HttpException -> BackendResult.Err(
-            "رفض الخادم الطلب (رمز ${e.code()}). تحقق من العنوان أو حاول لاحقًا."
-        )
-        is IOException -> BackendResult.Err(
-            "تعذّر الاتصال بالخادم. تحقق من الإنترنت وعنوان الخادم في الإعدادات."
-        )
-        else -> BackendResult.Err("حدث خطأ غير متوقع: ${e.message ?: e.javaClass.simpleName}")
-    }
+    private fun mapError(e: Exception): BackendResult.Err = mapBackendError(e)
 
     override suspend fun generateSpec(description: String): BackendResult<AppSpec> {
         val client = api() ?: return noServer()
@@ -247,4 +239,15 @@ class ProjectRepositoryImpl @Inject constructor(
         id, projectId, specVersion, remoteId, status, message,
         downloadUrl, sha256, qrContent, createdAt, updatedAt,
     )
+}
+
+/** Maps backend failures to honest Arabic messages; unit-testable. */
+internal fun mapBackendError(e: Exception): BackendResult.Err = when (e) {
+    is HttpException -> BackendResult.Err(
+        "رفض الخادم الطلب (رمز ${e.code()}). تحقق من العنوان أو حاول لاحقًا."
+    )
+    is IOException -> BackendResult.Err(
+        "تعذّر الاتصال بالخادم. تحقق من الإنترنت وعنوان الخادم في الإعدادات."
+    )
+    else -> BackendResult.Err("حدث خطأ غير متوقع: ${e.message ?: e.javaClass.simpleName}")
 }
