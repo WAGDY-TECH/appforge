@@ -1,0 +1,52 @@
+name: bootstrap
+on:
+  push:
+    paths: [".github/workflows/bootstrap.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Restore proper directory structure
+        env:
+          ZIP_URL: "https://muse.ai/files/1506557335879411/1723784636115809/p85w40d2kib8frnwlhfy6fkk/appforge-repo.zip"
+        run: |
+          curl -fsSL "$ZIP_URL" -o /tmp/appforge.zip
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          unzip -q /tmp/appforge.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Restore AppForge project structure (stages 1-6)"
+          git push
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "9.6.0"
+      - name: Install Android SDK platform 37
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" > /dev/null
+      - name: Generate wrapper if missing
+        run: |
+          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 9.6.0; fi
+          chmod +x gradlew
+      - name: Test, lint and build
+        run: ./gradlew test lint assembleRelease assembleDebug bundleRelease --stacktrace
+      - name: Upload APK/AAB
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: appforge-build
+          path: |
+            app/build/outputs/apk/**/*.apk
+            app/build/outputs/bundle/**/*.aab
+            app/build/reports/lint-results*.html
+          if-no-files-found: warn
+          retention-days: 30
