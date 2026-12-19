@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// Release signing comes only from the environment (CI secrets / local env).
+// No keystore path or password is ever written into this project.
 val keystorePath = System.getenv("APPFORGE_KEYSTORE_PATH")
 val keystorePassword = System.getenv("APPFORGE_KEYSTORE_PASSWORD")
 val keyAlias = System.getenv("APPFORGE_KEY_ALIAS")
@@ -86,6 +88,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
+    annotationProcessor("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
