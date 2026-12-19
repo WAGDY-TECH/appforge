@@ -31,8 +31,7 @@ jobs:
         with:
           gradle-version: "9.6.0"
       - name: Install Android SDK platform 37
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" > /dev/null
+        run: |yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0"
       - name: Generate wrapper if missing
         run: |
           if [ ! -f gradlew ]; then gradle wrapper --gradle-version 9.6.0; fi
