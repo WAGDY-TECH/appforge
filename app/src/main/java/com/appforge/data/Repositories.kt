@@ -159,7 +159,8 @@ class ProjectRepositoryImpl @Inject constructor(
     private suspend fun api(): AppForgeApi? {
         val url = settings.currentBackendBaseUrl()
         if (url.isBlank()) return null
-        if (!url.startsWith("https://") && !url.startsWith("http://")) return null
+        // HTTPS only (stage-8 review): cleartext is also blocked in the manifest.
+        if (!url.startsWith("https://")) return null
         return try { apiFactory.create(url) } catch (e: Exception) { null }
     }
 
