@@ -16,18 +16,38 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: "9.6.0"
-      - name: Install Android SDK platform 37
+      - name: Install Android SDK platform 37.1
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
-      - name: Test, lint and build
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" "build-tools;37.0.0"
+      - name: Unit tests
         run: |
           set +e
-          gradle test lint assembleRelease assembleDebug bundleRelease --stacktrace 2>&1 | tee build.log
+          gradle test --stacktrace 2>&1 | tee build.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 40 build.log | cut -c1-200 | sed 's/%/%25/g; s/\r//g' | awk '{printf "%s%%0A", $0}')
-            echo "::error::$msg"
+            msg=$(awk '/^FAILURE:/{f=1} f{print} /^\* Try:/{exit}' build.log | head -n 25 | cut -c1-200 | sed 's/%/%25/g; s/\r//g' | awk '{printf "%s%%0A", $0}')
+            echo "::error::TESTS FAILED%0A$msg"
+          fi
+          exit "$code"
+      - name: Lint
+        run: |
+          set +e
+          gradle lint --stacktrace 2>&1 | tee -a build.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            msg=$(awk '/^FAILURE:/{f=1} f{print} /^\* Try:/{exit}' build.log | head -n 25 | cut -c1-200 | sed 's/%/%25/g; s/\r//g' | awk '{printf "%s%%0A", $0}')
+            echo "::error::LINT FAILED%0A$msg"
+          fi
+          exit "$code"
+      - name: Build APK and AAB
+        run: |
+          set +e
+          gradle assembleRelease assembleDebug bundleRelease --stacktrace 2>&1 | tee -a build.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            msg=$(awk '/^FAILURE:/{f=1} f{print} /^\* Try:/{exit}' build.log | head -n 25 | cut -c1-200 | sed 's/%/%25/g; s/\r//g' | awk '{printf "%s%%0A", $0}')
+            echo "::error::BUILD FAILED%0A$msg"
           fi
           exit "$code"
       - name: Upload APK/AAB and build log
