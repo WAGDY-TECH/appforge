@@ -42,12 +42,8 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
-      - name: Generate wrapper if missing
-        run: |
-          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 9.6.0; fi
-          chmod +x gradlew
       - name: Test, lint and build
-        run: ./gradlew test lint assembleRelease assembleDebug bundleRelease --stacktrace
+        run: gradle test lint assembleRelease assembleDebug bundleRelease --stacktrace
       - name: Upload APK/AAB
         if: always()
         uses: actions/upload-artifact@v7
