@@ -1,0 +1,22 @@
+# Local toolchains and build outputs — never committed
+tools/
+**/build/
+.gradle/
+generated/manual-build/
+generated/build-logs/
+generated/appforge-manual-build/
+ci/
+
+# Secrets and signing material — never committed
+*.keystore
+*.jks
+*.p12
+signing.env
+.env
+local.properties
+
+# Built packages live in CI artifacts, not in git
+*.apk
+*.aab
+
+__pycache__/
